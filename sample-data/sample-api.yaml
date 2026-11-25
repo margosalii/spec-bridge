@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: Commerce & Fulfillment API
+  version: 1.4.0
+  description: Технічна специфікація сервісу замовлень та оплат
+paths:
+  /api/v1/orders/{orderId}/items:
+    patch:
+      summary: Оновлення складу замовлення до передачі в службу доставки
+      description: Дозволяє змінювати товари тільки поки замовлення у статусі NEW або CONFIRMED. Після DISPATCHED редагування заблоковане.
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [NEW, CONFIRMED, DISPATCHED, DELIVERED]
+                  readOnly: true
+                items:
+                  type: array
+                  maxItems: 20
+      responses:
+        '200':
+          description: Склад замовлення оновлено
+        '409':
+          description: Conflict - Замовлення вже передано в логістику (DISPATCHED), зміна неможлива
+  /api/v1/payments/{paymentId}/refund:
+    post:
+      summary: Оформлення повернення коштів після клірингу
+      description: Шлюз працює у режимі миттєвого списання (direct clearing). Миттєве скасування (void) не підтримується, лише повернення протягом 3 робочих днів.
+      parameters:
+        - name: paymentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '202':
+          description: Запит на банківське повернення прийнято в чергу
+  /api/v1/customers/export:
+    get:
+      summary: Експорт агрегованої статистики клієнтів
+      description: Повертає лише знеособлені дані. Прямий експорт персональних даних (PII) заборонено політикою безпеки.
+      responses:
+        '200':
+          description: Знеособлений звіт
