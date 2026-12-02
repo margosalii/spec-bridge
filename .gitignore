@@ -1,0 +1,22 @@
+# Залежності Node.js / Angular
+node_modules/
+
+# Збірки та кеш фронтенду і бекенду
+dist/
+.angular/
+target/
+build/
+out/
+
+# Налаштування IDE та службові файли ОС (macOS і Windows)
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Логи та змінні оточення з паролями
+*.log
+npm-debug.log*
+.env
+.env.local
