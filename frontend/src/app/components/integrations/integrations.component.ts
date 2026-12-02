@@ -94,9 +94,9 @@ import { SpecBridgeApiService } from '../../services/specbridge-api.service';
                 <label class="block font-medium text-zinc-700 mb-1">Модель</label>
                 <select [(ngModel)]="geminiCfg.model" name="gModel"
                   class="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900 font-mono focus:border-[#0F766E] focus:outline-none">
-                  <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-                  <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-                  <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+                  <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                  <option value="gemini-3.8-pro">gemini-3.8-pro</option>
+                  <option value="gemini-3.0-flash">gemini-3.0-flash</option>
                 </select>
               </div>
             </div>
@@ -184,7 +184,7 @@ export class IntegrationsComponent implements OnInit {
   specMessage = '';
   specError = '';
 
-  geminiCfg: GeminiConfig = { apiKey: '', model: 'gemini-2.5-flash', piiMasking: true };
+  geminiCfg: GeminiConfig = { apiKey: '', model: 'gemini-3.8-flash', piiMasking: true };
   geminiSaved = false;
 
   jiraCfg: JiraConfig = { baseUrl: '', email: '', apiToken: '', projectKey: '' };

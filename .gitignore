@@ -20,3 +20,6 @@ desktop.ini
 npm-debug.log*
 .env
 .env.local
+
+# Паролі
+**/application-secrets.yml

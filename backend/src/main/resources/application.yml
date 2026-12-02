@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: specbridge
+  config:
+    import: optional:classpath:application-secrets.yml
   datasource:
     url: jdbc:mysql://localhost:3307/specbridge_db?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&serverTimezone=UTC
     username: specbridge
@@ -22,13 +24,13 @@ spring:
 
 security:
   jwt:
-    secret: "b8f4e2a9c1d7e6f3a0b5c8d2e9f1a4b7c3d6e8f2a5b9c4d1e7f0a3b6c9d2e5f8"
+    secret: ""
     expiration-ms: 86400000
 
 integration:
   gemini:
     api-key: ""
-    model: "gemini-2.5-flash"
+    model: "gemini-3.8-flash"
     base-url: "https://generativelanguage.googleapis.com/v1beta/models"
     pii-masking: true
   jira:

@@ -29,7 +29,7 @@ public class GeminiLlmShellService {
     @Value("${integration.gemini.api-key:}")
     private String initialApiKey;
 
-    @Value("${integration.gemini.model:gemini-2.5-flash}")
+    @Value("${integration.gemini.model:gemini-3.8-flash}")
     private String initialModel;
 
     @Value("${integration.gemini.base-url:https://generativelanguage.googleapis.com/v1beta/models}")
